@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="page-hero" style="min-height:60vh">
+  <div class="container">
+    <p class="eyebrow">Błąd 404</p>
+    <h1>Tu jest <span class="text-grad">sucho</span>.</h1>
+    <p class="lead">Nie znaleźliśmy tej strony – może została przeniesiona. Wróć na stronę główną lub zajrzyj do oferty.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="{{ "" | relURL }}">Strona główna</a><a class="btn btn--ghost" href="{{ "oferta/" | relURL }}">Oferta</a></div>
+  </div>
+</section>
+{{ end }}

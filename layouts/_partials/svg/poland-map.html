@@ -1,0 +1,19 @@
+{{- /* Mapa Polski z miejscami wdrożeń. Projekcja zgodna z tools/gen_map.py */ -}}
+{{- $kx := 61.5661 -}}{{- $ky := 100.0 -}}
+<svg viewBox="0 0 630 600" role="img" aria-labelledby="map-t map-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="map-t">Mapa wdrożeń Studniomierz w Polsce</title>
+  <desc id="map-d">Mapa Polski z zaznaczonymi miejscami instalacji systemu na Podkarpaciu i Śląsku (woj. podkarpackie i śląskie).</desc>
+  <g>{{ partial "svg/poland-regions.html" . }}</g>
+  <text class="map-label" x="400" y="590">Podkarpacie</text>
+  <text class="map-label" x="316" y="590" text-anchor="middle">Śląsk</text>
+  {{- range site.Data.wdrozenia.miejsca }}
+    {{- $x := mul (sub (float .lon) 14.0) $kx -}}
+    {{- $y := mul (sub 55.0 (float .lat)) $ky }}
+  <g class="map-dot" transform="translate({{ printf "%.1f" $x }} {{ printf "%.1f" $y }})">
+    <title>{{ .nazwa }} · {{ .region }}</title>
+    <circle class="halo" r="5"/>
+    <circle class="core" r="4.2"/>
+    {{- if .label }}<text class="map-city" x="8" y="-6">{{ .nazwa }}</text>{{ end }}
+  </g>
+  {{- end }}
+</svg>

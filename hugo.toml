@@ -1,0 +1,107 @@
+baseURL = "https://studniomierz.pl/"
+languageCode = "pl-PL"
+defaultContentLanguage = "pl"
+title = "Studniomierz"
+timeZone = "Europe/Warsaw"
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["taxonomy", "term", "rss"]
+
+[pagination]
+  pagerSize = 10
+
+[languages.pl]
+  languageName = "Polski"
+  weight = 1
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.extensions.typographer]
+  leftDoubleQuote = "&bdquo;"
+  rightDoubleQuote = "&rdquo;"
+
+[sitemap]
+  changeFreq = "monthly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[minify]
+  minifyOutput = true
+
+[params]
+  brand = "Studniomierz"
+  tagline = "Zdalny pomiar poziomu wody i wydajności studni"
+  description = "Studniomierz – zdalny pomiar poziomu wody w studni i próbne pompowanie z raportem PDF. Bezprzewodowe czujniki, alarmy SMS i e-mail. Rozwiązanie dla rodzin, zarządców i studniarzy w całej Polsce."
+  keywords = "pomiar poziomu wody w studni, monitoring studni, czujnik poziomu wody, wydajność studni, próbne pompowanie studni, studnia głębinowa, sonda hydrostatyczna, monitoring wód podziemnych, studniarz"
+  ogImage = "images/og-image.png"
+  themeColor = "#0b1418"
+  locale = "pl_PL"
+
+  # Dane kontaktowe – używane w stopce, na stronie kontaktowej i w broszurach (wydruk).
+  # Wypełnij brakujące pola przed publikacją; puste pola nie są wyświetlane.
+  email = "kontakt@studniomierz.pl"
+  phone = ""            # np. "+48 600 000 000"
+  companyName = "Programowanie w chmurze - Szymon Czaja"   # administrator danych (polityka prywatności)
+  companyAddress = ""   # adres siedziby
+  companyNIP = "8191682195"
+  region = "Podkarpacie i Śląsk – obsługujemy całą Polskę"
+
+  # Formularz kontaktowy: zostaw puste, aby formularz otwierał program pocztowy (mailto),
+  # albo wstaw adres endpointu (np. Formspree: "https://formspree.io/f/xxxxxx").
+  formAction = ""
+
+  seraphinURL = "https://seraphin.cloud/pl/"
+  familyDemoURL = "https://staging.seraphin.cloud/skypage/v6mmqo3"
+
+[menus]
+  [[menus.main]]
+    name = "Główna"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Oferta"
+    pageRef = "/oferta"
+    identifier = "oferta"
+    weight = 20
+  [[menus.main]]
+    name = "Dla rodziny"
+    pageRef = "/oferta/dla-rodziny"
+    parent = "oferta"
+    weight = 1
+    [menus.main.params]
+      desc = "Podgląd poziomu wody w przydomowej studni"
+      icon = "home"
+  [[menus.main]]
+    name = "Dla zarządcy"
+    pageRef = "/oferta/dla-zarzadcy"
+    parent = "oferta"
+    weight = 2
+    [menus.main.params]
+      desc = "Ciągły monitoring wielu studni z alarmami"
+      icon = "building"
+  [[menus.main]]
+    name = "Dla Studniarzy"
+    pageRef = "/oferta/dla-studniarzy"
+    parent = "oferta"
+    weight = 3
+    [menus.main.params]
+      desc = "Próbne pompowanie i raport PDF dla klienta"
+      icon = "drill"
+  [[menus.main]]
+    name = "Instalatorzy"
+    pageRef = "/instalatorzy"
+    weight = 30
+  [[menus.main]]
+    name = "Kontakt"
+    pageRef = "/kontakt"
+    weight = 40
+
+  [[menus.footer]]
+    name = "Polityka prywatności"
+    pageRef = "/polityka-prywatnosci"
+    weight = 10
+  [[menus.footer]]
+    name = "Polityka cookies"
+    pageRef = "/polityka-cookies"
+    weight = 20

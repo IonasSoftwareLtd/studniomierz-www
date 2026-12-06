@@ -1,0 +1,15 @@
+<div class="grid grid--3">
+  {{- range $i, $pg := (site.GetPage "/oferta").RegularPages.ByWeight }}
+  <article class="card pkg reveal{{ if .Params.featured }} pkg--featured{{ end }}">
+    <span class="pkg__num">PAKIET 0{{ add $i 1 }}</span>
+    <div class="card__ico">{{ partial "icon.html" .Params.icon }}</div>
+    <p class="pkg__for">{{ .Params.audienceShort }}</p>
+    <h3>{{ .Title }}</h3>
+    <p>{{ .Params.cardText }}</p>
+    <ul>
+      {{- range .Params.cardFeatures }}<li>{{ partial "icon.html" "check" }}<span>{{ . }}</span></li>{{ end }}
+    </ul>
+    <a class="btn btn--ghost btn--sm" href="{{ .RelPermalink }}">Szczegóły pakietu {{ partial "icon.html" "arrow" }}</a>
+  </article>
+  {{- end }}
+</div>

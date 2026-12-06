@@ -1,0 +1,31 @@
+# Miejsca wdrożeń pokazywane na mapie (strona główna).
+# lat/lon – współrzędne geograficzne; label: true – podpis na mapie.
+regiony:
+  - nazwa: Podkarpacie
+    wojewodztwo: podkarpackie
+  - nazwa: Śląsk
+    wojewodztwo: śląskie
+miejsca:
+  # Podkarpacie
+  - { nazwa: Rzeszów,   lat: 50.041, lon: 21.999, region: Podkarpacie, label: true }
+  - { nazwa: Krosno,    lat: 49.688, lon: 21.770, region: Podkarpacie, label: true }
+  - { nazwa: Jasło,     lat: 49.745, lon: 21.471, region: Podkarpacie }
+  - { nazwa: Sanok,     lat: 49.555, lon: 22.206, region: Podkarpacie, label: true }
+  - { nazwa: Przemyśl,  lat: 49.784, lon: 22.768, region: Podkarpacie }
+  - { nazwa: Mielec,    lat: 50.287, lon: 21.424, region: Podkarpacie }
+  - { nazwa: Dębica,    lat: 50.051, lon: 21.411, region: Podkarpacie }
+  - { nazwa: Strzyżów,  lat: 49.870, lon: 21.795, region: Podkarpacie }
+  - { nazwa: Brzozów,   lat: 49.695, lon: 22.019, region: Podkarpacie }
+  - { nazwa: Łańcut,    lat: 50.069, lon: 22.229, region: Podkarpacie }
+  - { nazwa: Leżajsk,   lat: 50.262, lon: 22.419, region: Podkarpacie }
+  # Śląsk
+  - { nazwa: Katowice,      lat: 50.264, lon: 19.023, region: Śląsk, label: true }
+  - { nazwa: Gliwice,       lat: 50.294, lon: 18.666, region: Śląsk }
+  - { nazwa: Tychy,         lat: 50.124, lon: 18.990, region: Śląsk }
+  - { nazwa: Rybnik,        lat: 50.102, lon: 18.546, region: Śląsk }
+  - { nazwa: Pszczyna,      lat: 49.978, lon: 18.954, region: Śląsk }
+  - { nazwa: Bielsko-Biała, lat: 49.822, lon: 19.058, region: Śląsk, label: true }
+  - { nazwa: Cieszyn,       lat: 49.750, lon: 18.632, region: Śląsk }
+  - { nazwa: Żywiec,        lat: 49.686, lon: 19.192, region: Śląsk }
+  - { nazwa: Częstochowa,   lat: 50.811, lon: 19.120, region: Śląsk, label: true }
+  - { nazwa: Lubliniec,     lat: 50.669, lon: 18.684, region: Śląsk }

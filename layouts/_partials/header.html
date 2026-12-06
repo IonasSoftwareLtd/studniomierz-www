@@ -1,0 +1,37 @@
+<header class="site-header" id="top" data-header>
+  <nav class="container nav" aria-label="Menu główne">
+    <a class="nav__brand" href="{{ "" | relURL }}" aria-label="{{ site.Params.brand }} – strona główna">
+      {{ partial "svg/logo-full.html" (dict "id" "lh") }}
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>
+      <span></span><span class="sr-only">Otwórz menu</span>
+    </button>
+    <div class="nav__panel" id="nav-panel">
+      <ul class="nav__menu">
+        {{- $page := . }}
+        {{- range site.Menus.main }}
+          {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+          {{- if .HasChildren }}
+          <li class="nav__item" data-dropdown>
+            <button class="nav__link{{ if $active }} is-active{{ end }}" type="button" aria-expanded="false" aria-haspopup="true">
+              {{ .Name }} {{ partial "icon.html" "chev" | replaceRE "<svg " "<svg class=\"chev\" " | safeHTML }}
+            </button>
+            <ul class="dropdown">
+              {{- range .Children }}
+              <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} class="is-active" aria-current="page"{{ end }}>
+                <span class="ico">{{ partial "icon.html" .Params.icon }}</span>
+                <span><strong>{{ .Name }}</strong><small>{{ .Params.desc }}</small></span>
+              </a></li>
+              {{- end }}
+              <li class="dropdown__all"><a href="{{ .URL }}">Porównaj wszystkie pakiety →</a></li>
+            </ul>
+          </li>
+          {{- else }}
+          <li class="nav__item"><a class="nav__link{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        {{- end }}
+        <li class="nav__cta"><a class="btn btn--primary btn--sm" href="{{ "kontakt/" | relURL }}">Zapytaj o ofertę {{ partial "icon.html" "arrow" }}</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>

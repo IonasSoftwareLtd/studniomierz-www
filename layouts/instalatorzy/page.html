@@ -1,0 +1,44 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Params.heading | default .Title | safeHTML }}</h1>
+    <p class="lead">{{ .Description }}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="grid" style="gap:16px">
+      {{- range site.Data.instalatorzy }}
+      <article class="card installer reveal">
+        <div class="installer__badge" aria-hidden="true">{{ range first 2 (split .nazwa " ") }}{{ substr . 0 1 }}{{ end }}</div>
+        <div>
+          <span class="tag">{{ partial "icon.html" "award" }} Akredytowany instalator</span>
+          <h3 style="margin-top:10px">{{ .nazwa }}</h3>
+          <p style="margin:0">{{ .opis }}</p>
+          <div class="installer__meta">
+            <span>{{ partial "icon.html" "pin" }} {{ .obszar }}</span>
+            {{- range .uslugi }}<span>{{ partial "icon.html" "check" }} {{ . }}</span>{{ end }}
+          </div>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="{{ .url }}" target="_blank" rel="noopener">{{ .url | replaceRE "^https?://|/$" "" }} {{ partial "icon.html" "arrow" }}</a>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container split">
+    <div class="reveal prose">{{ .Content }}</div>
+    <div class="card reveal">
+      <div class="card__ico">{{ partial "icon.html" "wrench" }}</div>
+      <h3>Jesteś studniarzem lub instalatorem?</h3>
+      <p>Dołącz do sieci akredytowanych instalatorów Studniomierz. Zapewniamy szkolenie, materiały sprzedażowe i wsparcie techniczne, a Twoja firma pojawi się na tej liście.</p>
+      <a class="btn btn--primary btn--sm" href="{{ "kontakt/" | relURL }}?pakiet=Akredytacja%20instalatora">Zostań instalatorem {{ partial "icon.html" "arrow" }}</a>
+    </div>
+  </div>
+</section>
+{{ end }}

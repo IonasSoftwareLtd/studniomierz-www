@@ -1,0 +1,56 @@
+{{- $org := dict
+  "@type" "Organization"
+  "@id" (printf "%s#organizacja" site.BaseURL)
+  "name" site.Params.brand
+  "url" site.BaseURL
+  "logo" ("images/logo/studniomierz-logo-light.png" | absURL)
+  "email" site.Params.email
+  "areaServed" (dict "@type" "Country" "name" "Polska")
+  "description" site.Params.description
+-}}
+{{- with site.Params.phone }}{{ $org = merge $org (dict "telephone" .) }}{{ end -}}
+{{- with site.Params.companyName }}{{ $org = merge $org (dict "legalName" .) }}{{ end -}}
+{{- with site.Params.companyNIP }}{{ $org = merge $org (dict "taxID" .) }}{{ end -}}
+{{- $graph := slice $org (dict
+  "@type" "WebSite"
+  "@id" (printf "%s#witryna" site.BaseURL)
+  "url" site.BaseURL
+  "name" site.Params.brand
+  "inLanguage" "pl-PL"
+  "publisher" (dict "@id" (printf "%s#organizacja" site.BaseURL))
+) -}}
+
+{{- if not .IsHome -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Główna" "item" site.BaseURL) -}}
+  {{- $pos := 2 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+
+{{- with .Params.variant -}}
+  {{- $graph = $graph | append (dict
+    "@type" "Product"
+    "name" (printf "%s – pakiet %s" site.Params.brand $.Title)
+    "description" ($.Description | default $.Summary | plainify)
+    "brand" (dict "@type" "Brand" "name" site.Params.brand)
+    "category" "Systemy monitoringu poziomu wody w studniach"
+    "image" (site.Params.ogImage | absURL)
+    "url" $.Permalink
+    "audience" (dict "@type" "Audience" "audienceType" ($.Params.audienceShort | default $.Title))
+  ) -}}
+{{- end -}}
+
+{{- with .Params.faq -}}
+  {{- $q := slice -}}
+  {{- range . -}}
+    {{- $q = $q | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $q) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

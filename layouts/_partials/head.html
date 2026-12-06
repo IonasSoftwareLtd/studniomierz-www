@@ -1,0 +1,56 @@
+{{- $title := cond .IsHome (printf "%s – %s" site.Params.brand site.Params.tagline) (printf "%s | %s" (.Params.seoTitle | default .Title) site.Params.brand) -}}
+{{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 170 -}}
+{{- $img := (.Params.ogImage | default site.Params.ogImage) | absURL -}}
+<meta charset="utf-8">
+<script>document.documentElement.className+=" js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- with .Params.keywords | default site.Params.keywords }}
+<meta name="keywords" content="{{ . }}">
+{{- end }}
+<meta name="author" content="{{ site.Params.brand }}">
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex, follow">
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="alternate" hreflang="pl-PL" href="{{ .Permalink }}">
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+<meta name="geo.region" content="PL">
+<meta name="geo.placename" content="Polska">
+<meta name="language" content="pl">
+<meta name="theme-color" content="{{ site.Params.themeColor }}">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+
+{{- /* Open Graph / Twitter */}}
+<meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
+<meta property="og:locale" content="{{ site.Params.locale }}">
+<meta property="og:site_name" content="{{ site.Params.brand }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Params.brand }} – {{ site.Params.tagline }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img }}">
+
+{{- /* Ikony */}}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+
+{{- /* Fonty i style */}}
+<link rel="preload" href="{{ "fonts/poppins-600.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/roboto-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{ partial "schema.html" . }}

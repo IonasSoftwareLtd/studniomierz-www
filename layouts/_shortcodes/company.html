@@ -1,0 +1,1 @@
+{{- with site.Params.companyName }}<strong>{{ . }}</strong>{{ with site.Params.companyAddress }}, {{ . }}{{ end }}{{ with site.Params.companyNIP }}, NIP {{ . }}{{ end }}{{ else }}<strong>[UZUPEŁNIJ: nazwa firmy, adres, NIP – params.companyName w hugo.toml]</strong>{{ end -}}

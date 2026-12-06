@@ -1,0 +1,55 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Params.heading | default .Title | safeHTML }}</h1>
+    <p class="lead">{{ .Description }}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container split split--top">
+    <div class="card reveal">
+      <h2 style="font-size:1.4rem">Formularz zapytania</h2>
+      <form class="form" data-contact-form data-email="{{ site.Params.email }}"{{ with site.Params.formAction }} data-endpoint="{{ . }}" action="{{ . }}" method="post"{{ end }}>
+        <div class="form__row">
+          <div class="field"><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="f-tel">Telefon (opcjonalnie)</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-lok">Miejscowość studni</label><input id="f-lok" name="lokalizacja" autocomplete="address-level2"></div>
+        </div>
+        <div class="field">
+          <label for="f-pakiet">Interesuje mnie</label>
+          <select id="f-pakiet" name="pakiet">
+            {{- range (site.GetPage "/oferta").RegularPages.ByWeight }}<option>{{ .Title }}</option>{{ end }}
+            <option>Akredytacja instalatora</option>
+            <option>Inne / nie wiem jeszcze</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Wiadomość</label><textarea id="f-msg" name="wiadomosc" required placeholder="Np. głębokość studni, liczba studni, czego oczekujesz od pomiaru…"></textarea></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <label class="consent"><input type="checkbox" name="zgoda" required> <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie, zgodnie z <a href="{{ "polityka-prywatnosci/" | relURL }}">polityką prywatności</a>.</span></label>
+        <button class="btn btn--primary" type="submit">Wyślij zapytanie {{ partial "icon.html" "arrow" }}</button>
+        <p class="form__status" data-form-status role="status"></p>
+        {{- if not site.Params.formAction }}<p class="form__note">Po kliknięciu otworzy się Twój program pocztowy z gotową wiadomością.</p>{{ end }}
+      </form>
+    </div>
+
+    <div class="reveal">
+      <h2 style="font-size:1.4rem">Dane kontaktowe</h2>
+      <ul class="contact-list">
+        <li><span class="card__ico">{{ partial "icon.html" "mail" }}</span><div><small>E-mail</small><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></div></li>
+        {{- with site.Params.phone }}<li><span class="card__ico">{{ partial "icon.html" "phone" }}</span><div><small>Telefon</small><a href="tel:{{ replace . " " "" }}">{{ . }}</a></div></li>{{ end }}
+        <li><span class="card__ico">{{ partial "icon.html" "pin" }}</span><div><small>Obszar działania</small><span class="v">{{ site.Params.region }}</span></div></li>
+        {{- with site.Params.companyName }}<li><span class="card__ico">{{ partial "icon.html" "shield" }}</span><div><small>Operator serwisu</small><span class="v">{{ . }}{{ with site.Params.companyNIP }}<br>NIP {{ . }}{{ end }}</span></div></li>{{ end }}
+        {{- with site.Params.companyAddress }}<li><span class="card__ico">{{ partial "icon.html" "building" }}</span><div><small>Adres</small><span class="v">{{ . }}</span></div></li>{{ end }}
+        <li><span class="card__ico">{{ partial "icon.html" "wrench" }}</span><div><small>Montaż</small><a href="{{ "instalatorzy/" | relURL }}">Akredytowani instalatorzy</a></div></li>
+      </ul>
+      <div class="prose" style="margin-top:28px">{{ .Content }}</div>
+    </div>
+  </div>
+</section>
+{{ end }}

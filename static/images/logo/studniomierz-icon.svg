@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Studniomierz"><title>Studniomierz</title><defs>
+<linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7f2"/><stop offset="1" stop-color="#2f8cff"/></linearGradient>
+<clipPath id="ad"><path d="M27 5C27 5 9 26.5 9 38.5A18 18 0 0 0 45 38.5C45 26.5 27 5 27 5Z"/></clipPath>
+</defs>
+<g clip-path="url(#ad)">
+<g fill="#3d5662"><rect x="0" y="5" width="64" height="4.2"/><rect x="0" y="11.4" width="64" height="4.2"/><rect x="0" y="17.8" width="64" height="4.2"/><rect x="0" y="24.2" width="64" height="4.2"/></g>
+<g fill="url(#aw)"><rect x="0" y="30.6" width="64" height="4.2"/><rect x="0" y="37" width="64" height="4.2"/><rect x="0" y="43.4" width="64" height="4.2"/><rect x="0" y="49.8" width="64" height="7"/></g>
+</g>
+<path d="M47 33.2H57" stroke="#5ee7f2" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M47.5 33.2l5-3.6v7.2z" fill="#5ee7f2"/>
+<g fill="none" stroke="#e6eef1" stroke-width="2.8" stroke-linecap="round">
+<path d="M45.5 13.5a6 6 0 0 1 6 6"/>
+<path d="M45.5 6.5a13 13 0 0 1 13 13"/>
+</g>
+<circle cx="45.5" cy="19.5" r="2.4" fill="#e6eef1"/></svg>

@@ -1,0 +1,63 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="{{ "" | relURL }}" aria-label="{{ site.Params.brand }}">{{ partial "svg/logo-full.html" (dict "id" "lf") }}</a>
+        <p>Zdalny pomiar poziomu wody i wydajności studni. Bezprzewodowe czujniki, wykresy online, alarmy SMS i e-mail oraz raporty z próbnego pompowania.</p>
+        <a class="btn btn--primary btn--sm" href="{{ "kontakt/" | relURL }}">Skontaktuj się z nami {{ partial "icon.html" "arrow" }}</a>
+      </div>
+
+      <div>
+        <p class="footer__title">Oferta</p>
+        <ul class="footer__links">
+          <li><a href="{{ "oferta/" | relURL }}">Porównanie pakietów</a></li>
+          {{- range (site.GetPage "/oferta").RegularPages.ByWeight }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">Serwis</p>
+        <ul class="footer__links">
+          <li><a href="{{ "" | relURL }}">Strona główna</a></li>
+          <li><a href="{{ "#jak-to-dziala" | relURL }}">Jak to działa</a></li>
+          <li><a href="{{ "instalatorzy/" | relURL }}">Instalatorzy</a></li>
+          <li><a href="{{ "kontakt/" | relURL }}">Kontakt</a></li>
+          <li><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
+          {{- with site.Params.phone }}<li><a href="tel:{{ replace . " " "" }}">{{ . }}</a></li>{{ end }}
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">Technologia</p>
+        <div class="powered">
+          <a class="powered__mark" href="{{ site.Params.seraphinURL }}" target="_blank" rel="noopener" aria-label="Seraphin – platforma IoT">
+            <img src="{{ "images/seraphin-logo.svg" | relURL }}" alt="Seraphin" width="140" height="18" loading="lazy">
+          </a>
+          <p>Produkty Studniomierz działają w oparciu o platformę IoT <a href="{{ site.Params.seraphinURL }}" target="_blank" rel="noopener">Seraphin</a> – bezpieczne przechowywanie danych, wykresy, alarmy i API.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {{ now.Year }} {{ site.Params.brand }}. Wszelkie prawa zastrzeżone.{{ with site.Params.companyName }} Operator serwisu: {{ . }}{{ end }}{{ with site.Params.companyAddress }}, {{ . }}{{ end }}{{ with site.Params.companyNIP }}, NIP {{ . }}{{ end }}.</span>
+      <ul>
+        {{- range site.Menus.footer }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+        <li><button type="button" data-cookie-open>Ustawienia cookies</button></li>
+        <li><a href="{{ site.Params.seraphinURL }}" target="_blank" rel="noopener">Powered by Seraphin</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" role="dialog" aria-live="polite" aria-labelledby="cookie-title" data-cookie>
+  <h2 id="cookie-title">{{ partial "icon.html" "cookie" }} Prywatność i pliki cookies</h2>
+  <p>Ta strona nie stosuje reklamowych ani śledzących plików cookies. W pamięci przeglądarki zapisujemy wyłącznie Twój wybór dotyczący tego komunikatu. Jeśli w przyszłości włączymy anonimowe statystyki odwiedzin, zrobimy to tylko za Twoją zgodą. Szczegóły: <a href="{{ "polityka-cookies/" | relURL }}">polityka cookies</a> i <a href="{{ "polityka-prywatnosci/" | relURL }}">polityka prywatności</a>.</p>
+  <div class="btn-row">
+    <button class="btn btn--primary btn--sm" type="button" data-cookie-accept="all">Akceptuję</button>
+    <button class="btn btn--ghost btn--sm" type="button" data-cookie-accept="necessary">Tylko niezbędne</button>
+  </div>
+</div>

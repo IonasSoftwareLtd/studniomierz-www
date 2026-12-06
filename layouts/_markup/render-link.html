@@ -1,0 +1,6 @@
+{{- /* Linki w Markdown: ścieżki zaczynające się od "/" przechodzą przez relURL (działa także pod podkatalogiem), linki zewnętrzne otwierają się w nowej karcie. */ -}}
+{{- $u := .Destination -}}
+{{- $ext := hasPrefix $u "http" -}}
+{{- if and (hasPrefix $u "/") (not (hasPrefix $u "//")) }}{{ $u = strings.TrimPrefix "/" $u | relURL }}{{ end -}}
+<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}

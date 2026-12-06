@@ -1,0 +1,5 @@
+{{- /* Nagłówek broszury – widoczny tylko w wydruku */ -}}
+<div class="print-only brochure-head">
+  {{ partial "svg/logo-full.html" (dict "id" "pb") }}
+  <div class="doc">Broszura produktowa<br>{{ .Title }} · {{ site.BaseURL | replaceRE "^https?://|/$" "" }}</div>
+</div>

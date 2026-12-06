@@ -1,0 +1,133 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="reveal">
+      <p class="eyebrow">{{ $p.hero.eyebrow }}</p>
+      <h1>{{ $p.hero.title | safeHTML }}</h1>
+      <p class="lead">{{ $p.hero.lead }}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="{{ "kontakt/" | relURL }}">Zapytaj o ofertę {{ partial "icon.html" "arrow" }}</a>
+        <a class="btn btn--ghost btn--lg" href="{{ "oferta/" | relURL }}">Zobacz pakiety</a>
+      </div>
+      <ul class="hero__chips">
+        {{- range $p.hero.chips }}<li class="chip">{{ partial "icon.html" .icon }} {{ .text }}</li>{{ end }}
+      </ul>
+    </div>
+
+    <div class="live reveal" aria-label="Przykładowy podgląd pomiarów">
+      <div class="live__head"><span>Studnia · Krosno</span><span class="live__dot">online</span></div>
+      <div class="live__body">
+        <div class="live__well" aria-hidden="true">
+          <div class="live__ticks"><span>0 m</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+          <div class="live__water"></div>
+          <div class="live__probe"></div>
+        </div>
+        <div class="live__metrics">
+          <div class="metric"><small>Lustro wody</small><b>−12,4<em>m p.p.t.</em></b></div>
+          <div class="metric metric--ok"><small>Zapas wody</small><b>72<em>%</em></b></div>
+          <div class="metric"><small>Wydajność</small><b>2,8<em>m³/h</em></b>
+            <svg class="spark" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7f2" stop-opacity=".4"/><stop offset="1" stop-color="#5ee7f2" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 40C20 38 30 18 50 22S80 42 100 34 130 10 150 16 180 30 200 20V56H0Z" fill="url(#sg)"/>
+              <path d="M0 40C20 38 30 18 50 22S80 42 100 34 130 10 150 16 180 30 200 20" fill="none" stroke="#5ee7f2" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="live__alert">{{ partial "icon.html" "bell" }} Alarm SMS i e-mail, gdy poziom spadnie poniżej progu</div>
+    </div>
+  </div>
+</section>
+
+<!-- ZALETY -->
+<section class="section section--tight" aria-labelledby="zalety">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Dlaczego Studniomierz</p>
+      <h2 id="zalety">{{ $p.strengths.title }}</h2>
+      <p class="lead">{{ $p.strengths.lead }}</p>
+    </div>
+    <div class="grid grid--3">
+      {{- range $p.strengths.items }}
+      <article class="card reveal">
+        <div class="card__ico">{{ partial "icon.html" .icon }}</div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<!-- JAK TO DZIAŁA -->
+<section class="section section--alt" id="jak-to-dziala" aria-labelledby="jtd">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Jak to działa</p>
+      <h2 id="jtd">Od sondy w studni do alarmu w telefonie</h2>
+      <p class="lead">Cztery proste elementy, które pracują za Ciebie dzień i noc – bez kabli zasilających, bez wizyt w terenie.</p>
+    </div>
+    <figure class="figure reveal">
+      {{ partial "svg/how-it-works.html" . }}
+    </figure>
+    <ol class="steps" style="margin-top:28px">
+      {{- range $p.steps }}<li class="reveal"><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ol>
+  </div>
+</section>
+
+<!-- ZASTOSOWANIA -->
+<section class="section" aria-labelledby="zast">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Zastosowania</p>
+      <h2 id="zast">Wszędzie tam, gdzie liczy się woda</h2>
+      <p class="lead">Od przydomowej studni po ujęcia komunalne – ten sam niezawodny pomiar, dopasowany do skali.</p>
+    </div>
+    <div class="grid grid--4">
+      {{- range $p.uses }}
+      <article class="card card--compact reveal">
+        <div class="card__ico">{{ partial "icon.html" .icon }}</div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<!-- PAKIETY -->
+<section class="section section--alt" aria-labelledby="pakiety">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Oferta</p>
+      <h2 id="pakiety">Trzy pakiety – trzy różne potrzeby</h2>
+      <p class="lead">Wybierz zestaw dopasowany do tego, kim jesteś i ile studni masz pod opieką.</p>
+    </div>
+    {{ partial "packages.html" . }}
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="section" aria-labelledby="mapa">
+  <div class="container map-wrap">
+    <div class="map reveal">{{ partial "svg/poland-map.html" . }}</div>
+    <div class="reveal">
+      <p class="eyebrow">Wdrożenia</p>
+      <h2 id="mapa">Działa już na Podkarpaciu i Śląsku</h2>
+      <p class="lead">Nasze czujniki pracują w przydomowych studniach, na ujęciach wspólnot i w gospodarstwach. Każda kropka na mapie to studnia, której właściciel nie musi już zgadywać, ile ma wody.</p>
+      <ul class="region-list">
+        {{- range site.Data.wdrozenia.regiony }}
+        {{- $n := .nazwa }}{{ $c := where site.Data.wdrozenia.miejsca "region" $n | len }}
+        <li><b>{{ $c }}</b><span><strong>{{ .nazwa }}</strong><br>lokalizacji w woj. {{ .wojewodztwo }}</span></li>
+        {{- end }}
+      </ul>
+      <p class="muted">Instalujemy w całej Polsce – dzięki sieci <a href="{{ "instalatorzy/" | relURL }}">akredytowanych instalatorów</a>.</p>
+    </div>
+  </div>
+</section>
+
+{{ partial "faq.html" . }}
+{{ end }}

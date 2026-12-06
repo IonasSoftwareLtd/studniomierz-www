@@ -1,0 +1,69 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    {{ partial "brochure-head.html" . }}
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
+    <h1>{{ .Params.heading | default .Title | safeHTML }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    {{ partial "print-bar.html" . }}
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    {{ partial "packages.html" . }}
+  </div>
+</section>
+
+<section class="section section--tight avoid-break">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Porównanie</p>
+      <h2>Który pakiet wybrać?</h2>
+    </div>
+    {{- $pages := (site.GetPage "/oferta").RegularPages.ByWeight }}
+    <div class="table-scroll reveal">
+      <table class="compare">
+        <thead><tr><th scope="col">Funkcja</th>{{ range $pages }}<th scope="col">{{ .Title }}</th>{{ end }}</tr></thead>
+        <tbody>
+          {{- range .Params.compare }}
+          <tr>
+            <td>{{ .f }}</td>
+            {{- range .v }}
+            <td>{{ if eq . true }}<span class="yes" aria-label="tak">{{ partial "icon.html" "check" }}</span>{{ else if eq . false }}<span class="no" aria-label="nie">{{ partial "icon.html" "x" }}</span>{{ else }}{{ . }}{{ end }}</td>
+            {{- end }}
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Przekroje</p>
+      <h2>Jak wygląda instalacja w każdym pakiecie</h2>
+    </div>
+    <div class="grid grid--3 xsections">
+      {{- range $pages }}
+      <figure class="figure reveal">
+        {{ partial "svg/cross-section.html" (dict "id" (printf "cs-%s" .Params.variant) "variant" .Params.variant "title" (printf "Przekrój instalacji – pakiet %s" .Title)) }}
+        <figcaption><a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ .Params.audienceShort }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- with .Content }}
+<section class="section section--tight">
+  <div class="container prose reveal">{{ . }}</div>
+</section>
+{{- end }}
+
+<div class="container">{{ partial "brochure-foot.html" . }}</div>
+{{ partial "faq.html" . }}
+{{ end }}

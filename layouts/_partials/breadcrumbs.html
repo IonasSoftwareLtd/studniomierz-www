@@ -1,0 +1,5 @@
+<ol class="breadcrumbs" aria-label="Okruszki">
+  <li><a href="{{ "" | relURL }}">Główna</a></li>
+  {{- range .Ancestors.Reverse }}{{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+  <li aria-current="page">{{ .Title }}</li>
+</ol>

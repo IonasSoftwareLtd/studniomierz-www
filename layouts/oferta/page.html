@@ -1,0 +1,89 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+<section class="page-hero">
+  <div class="container">
+    {{ partial "brochure-head.html" . }}
+    {{ partial "breadcrumbs.html" . }}
+    <div class="split split--hero split--top">
+      <div class="reveal">
+        <p class="eyebrow">Pakiet 0{{ .Weight }} · {{ $p.audienceShort }}</p>
+        <h1>{{ $p.heading | default .Title | safeHTML }}</h1>
+        <p class="lead">{{ .Description }}</p>
+        <ul class="audience">
+          {{- range $p.audience }}<li class="chip">{{ partial "icon.html" "users" }} {{ . }}</li>{{ end }}
+        </ul>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn--primary" href="{{ "kontakt/" | relURL }}?pakiet={{ .Title | urlquery }}">Zapytaj o pakiet {{ partial "icon.html" "arrow" }}</a>
+          {{- with $p.demo }}<a class="btn btn--ghost" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" "link" }} {{ .label }}</a>{{ end }}
+        </div>
+        {{ partial "print-bar.html" . }}
+      </div>
+      <figure class="figure reveal">
+        {{ partial "svg/cross-section.html" (dict "id" "cs" "variant" $p.variant "title" (printf "Przekrój instalacji – pakiet %s" .Title)) }}
+        <figcaption>{{ $p.figcaption }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container split split--top">
+    <div class="reveal">
+      <p class="eyebrow">Zawartość zestawu</p>
+      <h2>Co otrzymujesz</h2>
+      <ul class="kit">
+        {{- range $p.kit }}
+        <li><span class="card__ico">{{ partial "icon.html" .icon }}</span><div><strong>{{ .title }}</strong><p>{{ .text }}</p></div></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Korzyści</p>
+      <h2>{{ $p.benefitsTitle | default "Dlaczego warto" }}</h2>
+      <ul class="checks">
+        {{- range $p.benefits }}<li>{{ partial "icon.html" "check" }}<span>{{ . | markdownify }}</span></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{- with $p.steps }}
+<section class="section section--tight section--alt avoid-break">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Krok po kroku</p>
+      <h2>Jak to działa w praktyce</h2>
+    </div>
+    <ol class="steps">
+      {{- range . }}<li class="reveal"><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{- with .Content }}
+<section class="section section--tight">
+  <div class="container prose reveal">{{ . }}</div>
+</section>
+{{- end }}
+
+<div class="container">{{ partial "brochure-foot.html" . }}</div>
+
+<section class="section section--tight no-print">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">Pozostałe pakiety</p><h2>Może szukasz czegoś innego?</h2></div>
+    <div class="grid grid--2">
+      {{- range where (site.GetPage "/oferta").RegularPages.ByWeight "Permalink" "ne" .Permalink }}
+      <a class="card reveal" href="{{ .RelPermalink }}">
+        <div class="card__ico">{{ partial "icon.html" .Params.icon }}</div>
+        <p class="pkg__for">{{ .Params.audienceShort }}</p>
+        <h3>{{ .Title }} →</h3>
+        <p class="muted">{{ .Params.cardText }}</p>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "faq.html" . }}
+{{ end }}

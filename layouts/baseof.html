@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pl" dir="ltr">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body class="page-{{ .Type }}{{ with .Params.bodyClass }} {{ . }}{{ end }}">
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+  {{ partial "header.html" . }}
+  <main id="tresc">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{- if not .Params.hideCTA }}{{ partial "cta.html" . }}{{ end }}
+  {{ partial "footer.html" . }}
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

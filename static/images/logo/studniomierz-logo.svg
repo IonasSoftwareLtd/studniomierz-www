@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 327.7 64" role="img" aria-label="Studniomierz"><title>Studniomierz</title><g><defs>
+<linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7f2"/><stop offset="1" stop-color="#2f8cff"/></linearGradient>
+<clipPath id="ad"><path d="M27 5C27 5 9 26.5 9 38.5A18 18 0 0 0 45 38.5C45 26.5 27 5 27 5Z"/></clipPath>
+</defs>
+<g clip-path="url(#ad)">
+<g fill="#3d5662"><rect x="0" y="5" width="64" height="4.2"/><rect x="0" y="11.4" width="64" height="4.2"/><rect x="0" y="17.8" width="64" height="4.2"/><rect x="0" y="24.2" width="64" height="4.2"/></g>
+<g fill="url(#aw)"><rect x="0" y="30.6" width="64" height="4.2"/><rect x="0" y="37" width="64" height="4.2"/><rect x="0" y="43.4" width="64" height="4.2"/><rect x="0" y="49.8" width="64" height="7"/></g>
+</g>
+<path d="M47 33.2H57" stroke="#5ee7f2" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M47.5 33.2l5-3.6v7.2z" fill="#5ee7f2"/>
+<g fill="none" stroke="#e6eef1" stroke-width="2.8" stroke-linecap="round">
+<path d="M45.5 13.5a6 6 0 0 1 6 6"/>
+<path d="M45.5 6.5a13 13 0 0 1 13 13"/>
+</g>
+<circle cx="45.5" cy="19.5" r="2.4" fill="#e6eef1"/></g><g transform="translate(78 18.80) scale(0.44)"><g fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="square" stroke="#e6eef1"><path transform="translate(0 0)" d="M36 4H12L4 12V22L12 30H28L36 38V48L28 56H4"/><path transform="translate(53 0)" d="M2 4H38M20 4V56"/><path transform="translate(106 0)" d="M4 4V48L12 56H28L36 48V4"/><path transform="translate(159 0)" d="M4 4V56H26L36 46V14L26 4Z"/><path transform="translate(212 0)" d="M4 56V4L36 56V4"/><path transform="translate(265 0)" d="M4 4V56"/><path transform="translate(286 0)" d="M12 4H28L36 12V48L28 56H12L4 48V12Z"/></g><g fill="none" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="square" stroke="#5ee7f2"><path transform="translate(339 0)" d="M4 56V4L23 32L42 4V56"/><path transform="translate(398 0)" d="M4 4V56"/><path transform="translate(419 0)" d="M36 4H4V56H36M4 30H28"/><path transform="translate(470 0)" d="M4 56V4H28L36 12V22L28 30H4M21 30L36 56"/><path transform="translate(523 0)" d="M4 4H36L4 56H36"/></g><path transform="translate(286 0)" d="M8 34H32V46L26 52H14L8 46Z" fill="#5ee7f2"/></g></svg>

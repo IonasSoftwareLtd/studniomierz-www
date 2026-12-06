@@ -1,0 +1,15 @@
+{{- $c := .Params.cta | default dict -}}
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band__box reveal">
+      <div>
+        <p class="eyebrow">Porozmawiajmy</p>
+        <h2 id="cta-title">{{ $c.title | default "Chcesz wiedzieć, co dzieje się w Twojej studni?" }}</h2>
+        <p>{{ $c.text | default "Opisz nam swoją studnię lub inwestycję – dobierzemy pakiet, wycenimy zestaw i wskażemy najbliższego instalatora." }}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="{{ "kontakt/" | relURL }}">{{ $c.button | default "Przejdź do kontaktu" }} {{ partial "icon.html" "arrow" }}</a>
+      </div>
+    </div>
+  </div>
+</section>

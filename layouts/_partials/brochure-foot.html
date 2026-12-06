@@ -1,0 +1,10 @@
+{{- /* Stopka broszury – dane kontaktowe, widoczna tylko w wydruku */ -}}
+<div class="print-only brochure-foot">
+  {{ partial "svg/logo-icon.html" (dict "id" "pf") }}
+  <div>
+    <strong>Zapytaj o ofertę – dobierzemy zestaw do Twojej studni</strong>
+    <p>{{ site.BaseURL | replaceRE "^https?://|/$" "" }} · {{ site.Params.email }}{{ with site.Params.phone }} · tel. {{ . }}{{ end }}</p>
+    <p>{{ site.Params.region }}</p>
+  </div>
+  <div class="seraphin">Technologia<br><img src="{{ "images/seraphin-logo.svg" | relURL }}" alt="Seraphin" width="110" height="14"><br>seraphin.cloud</div>
+</div>
